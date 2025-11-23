@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+  </style>
+</head>
+<body>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div id="loader" class="loader-overlay" aria-live="polite" aria-busy="true">
+    <canvas id="glitchCanvas" width="420" height="140" aria-label="Loading"></canvas>
+    <div class="glitch-sub">Initializing portfolio...</div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav class="nav">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#certificates" class="nav-link">Certificates</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="section hero">
+      <div class="container hero-grid">
+        <div class="reveal hero-media">
+          <div id="heroFlip" class="flip-card" role="button" aria-label="Flip profile image" tabindex="0">
+            <div class="flip-inner">
+              <img class="flip-face flip-front hero-photo" src="profile.png" alt="Profile photo front" />
+              <img class="flip-face flip-back hero-photo" src="profile-back.jpg" alt="Profile photo back" />
+            </div>
+          </div>
+        </div>
+        <div class="reveal hero-copy">
+          <h1 class="hero-title" id="heroName"></h1>
+          <p class="hero-subtitle" id="heroAbout"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section alt">
+      <div class="container reveal">
+        <h2 class="section-title">About</h2>
+        <p class="section-text" id="aboutText"></p>
+        <h3 class="section-subtitle">Contacts</h3>
+        <ul id="aboutInfo" class="contact-list"></ul>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container reveal">
+        <h2 class="section-title">Technical Skills</h2>
+        <div id="skillsCards"></div>
+      </div>
+    </section>
+
+    <section id="experience" class="section alt">
+      <div class="container reveal">
+        <h2 class="section-title">Work Experience</h2>
+        <ol class="timeline" id="experienceTimeline"></ol>
+      </div>
+    </section>
+
+    <section id="certificates" class="section">
+      <div class="container reveal">
+        <h2 class="section-title">Certificates</h2>
+        <div id="certificatesGrid"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="container reveal">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-text">Have a question or opportunity? Send me a message and I’ll get back to you.</p>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="contact-grid">
+            <div class="field">
+              <label for="contactName">Name</label>
+              <input id="contactName" name="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email</label>
+              <input id="contactEmail" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field field-full">
+              <label for="contactSubject">Subject</label>
+              <input id="contactSubject" name="subject" type="text" placeholder="What’s this about?" required />
+            </div>
+            <div class="field field-full">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Send Message</button>
+            <span id="contactStatus" class="form-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  
+
+  <script src="app.js"></script>
+</body>
+</html>
